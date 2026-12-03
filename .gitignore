@@ -1,0 +1,11 @@
+.env
+smartvendor.db
+smartvendor.db-*
+evidence/
+__pycache__/
+.venv/
+.pytest_cache/
+samples/*.pdf
+*.db
+*.db.bak
+.streamlit/secrets.toml

@@ -1,0 +1,16 @@
+streamlit>=1.45
+pandas
+pillow
+pymupdf>=1.24
+pytesseract
+google-genai>=1.0
+pydantic>=2
+python-dotenv
+rapidfuzz
+requests
+opencv-python-headless
+cryptography
+# Optional extras:
+# pyzbar       -> QR code decoding (Windows wheel bundles zbar; Linux needs `apt install libzbar0`)
+# pyhanko      -> cryptographic validation of digitally signed PDFs
+pytest
