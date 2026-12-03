@@ -1,0 +1,41 @@
+{
+  "_comment": "Fake registry used when VERIFICATION_PROVIDER=mock. Field names follow the GSTN public search API.",
+  "gstin": {
+    "06AABCU9603R1ZR": {
+      "lgnm": "Apex Solutions Private Limited",
+      "tradeNam": "Apex Solutions",
+      "sts": "Active",
+      "rgdt": "01/04/2022",
+      "ctb": "Private Limited Company",
+      "pradr": {"addr": {"bno": "Plot No. 42", "loc": "Udyog Vihar, Sector 18", "dst": "Gurugram", "stcd": "Haryana", "pncd": "122015"}}
+    },
+    "27AAPFU0939F1ZV": {
+      "lgnm": "Cancelled Traders LLP",
+      "tradeNam": "Cancelled Traders",
+      "sts": "Cancelled",
+      "rgdt": "01/07/2017",
+      "ctb": "Limited Liability Partnership"
+    }
+  },
+  "mca": {
+    "U72900HR2022PTC104521": {
+      "company_name": "Apex Solutions Private Limited",
+      "company_status": "Active",
+      "date_of_incorporation": "14/03/2022",
+      "directors": [
+        {"name": "Anil Kumar", "din": "09123456", "disqualified": false},
+        {"name": "Priya Mehta", "din": "09123457", "disqualified": false}
+      ]
+    }
+  },
+  "pan": {
+    "AABCU9603R": {"name": "Apex Solutions Private Limited", "status": "valid"}
+  },
+  "ifsc": {
+    "HDFC0001234": {"BANK": "HDFC Bank", "BRANCH": "Udyog Vihar, Gurugram", "IFSC": "HDFC0001234"}
+  },
+  "bank_accounts": {
+    "50100234567891|HDFC0001234": {"account_exists": true, "account_holder_name": "APEX SOLUTIONS PRIVATE LIMITED"},
+    "50100999999999|HDFC0001234": {"account_exists": true, "account_holder_name": "RAHUL SHARMA"}
+  }
+}
