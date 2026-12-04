@@ -409,3 +409,24 @@ def test_app_starts_and_renders(tmp_path, monkeypatch):
     labels = [t.label for t in at.tabs]
     assert labels == ["Vendor registration", "Compliance dashboard", "Blacklist"]
     assert any("Vendor registration" in m.value for m in at.markdown)
+
+
+def test_progress_callback_reports_stages_in_order(tmp_path, monkeypatch):
+    import utils.storage as storage
+    from utils.pipeline import STAGES, process_submission
+    monkeypatch.setattr(storage, "EVIDENCE_DIR", tmp_path / "ev")
+    up = lambda n: FakeUpload(SAMPLES / n)  # noqa: E731
+    seen = []
+    result = process_submission(COMPANY, GSTIN, ADDRESS, COMPANY, "Private Limited", "50100234567891",
+                                "HDFC0001234", up("sample_business_certificate.pdf"),
+                                up("sample_tax_certificate.pdf"), up("sample_bank_proof.pdf"),
+                                progress=seen.append)
+    assert seen == STAGES + ["done"]
+    assert result["status"] == "Approved", result["issues"]
+
+    def broken(stage):
+        raise RuntimeError("display failed")
+    again = process_submission(COMPANY, GSTIN, ADDRESS, COMPANY, "Private Limited", "50100234567891",
+                               "HDFC0001234", up("sample_business_certificate.pdf"),
+                               up("sample_tax_certificate.pdf"), up("sample_bank_proof.pdf"), progress=broken)
+    assert again["record_id"]  # a failing progress display never breaks a submission

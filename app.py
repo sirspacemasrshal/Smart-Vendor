@@ -54,7 +54,7 @@ st.markdown("""
    .streamlit/config.toml. Every background sets its own text colour, and all
    text/background pairs meet WCAG AA (most AAA). */
 .stApp { background-color: #0B1220; color: #F1F5F9; }
-.block-container { padding-top: 1.5rem; padding-bottom: 3rem; max-width: 1180px; }
+.block-container { padding-top: 4rem; padding-bottom: 3rem; max-width: 1180px; }
 #MainMenu, footer { visibility: hidden; }
 
 /* ---- header */
@@ -135,6 +135,70 @@ label, .stMarkdown, .stMarkdown p, [data-testid="stWidgetLabel"] p { color: #F1F
 [data-testid="stSidebar"] p, [data-testid="stSidebar"] h2 { color: #F1F5F9; }
 .stAlert { border-radius: 10px; }
 .stAlert p { color: #F1F5F9 !important; }
+/* ---- live progress */
+.sv-prog { background: #111A2E; border: 1px solid #24314D; border-radius: 12px; padding: 16px 20px;
+  margin: 10px 0 16px; animation: sv-fade-up .3s ease-out both; }
+.sv-prog-head { color: #CBD5E1; font-size: 12.5px; text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 10px; }
+.sv-prog-row { display: flex; align-items: flex-start; gap: 12px; padding: 7px 0; }
+.sv-prog-title { color: #F1F5F9; font-size: 14.5px; font-weight: 600; }
+.sv-prog-note { color: #CBD5E1; font-size: 13px; }
+.sv-prog-row.todo .sv-prog-title { color: #94A3B8; font-weight: 500; }
+.sv-prog-row.todo .sv-prog-note { color: #94A3B8; }
+.sv-prog-dot { flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%;
+  border: 2px solid #475569; position: relative; box-sizing: border-box; }
+.sv-prog-row.active .sv-prog-dot { border-color: #1E3A5F; border-top-color: #60A5FA;
+  animation: sv-spin .8s linear infinite; }
+.sv-prog-row.done .sv-prog-dot { background: #4ADE80; border-color: #4ADE80; animation: sv-pop .25s ease-out; }
+.sv-prog-row.done .sv-prog-dot::after { content: ""; position: absolute; left: 4.5px; top: 1.5px;
+  width: 4px; height: 8px; border: solid #0B1220; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+/* ---- hover and press feedback */
+.sv-step, .sv-result, [data-testid="stMetric"], .sv-pill, [data-testid="stFileUploader"] {
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.sv-step:hover, [data-testid="stMetric"]:hover {
+  transform: translateY(-2px); border-color: #3B5B8C; box-shadow: 0 6px 18px rgba(96, 165, 250, .12); }
+.sv-step:hover span { background: #60A5FA; color: #0B1220; }
+.sv-step span { transition: background .18s ease, color .18s ease; }
+[data-testid="stFileUploader"]:hover { border-color: #60A5FA; }
+.stFormSubmitButton button, .stButton button, .stDownloadButton button {
+  transition: background-color .15s ease, transform .12s ease, box-shadow .15s ease; }
+.stFormSubmitButton button:hover, .stButton button:hover, .stDownloadButton button:hover {
+  box-shadow: 0 6px 18px rgba(96, 165, 250, .28); transform: translateY(-1px); }
+.stFormSubmitButton button:active, .stButton button:active, .stDownloadButton button:active {
+  transform: translateY(0) scale(.98); box-shadow: none; }
+.stTextInput input, .stTextArea textarea { transition: border-color .15s ease, box-shadow .15s ease; }
+.stTextInput input:focus, .stTextArea textarea:focus {
+  border-color: #60A5FA !important; box-shadow: 0 0 0 3px rgba(96, 165, 250, .25) !important; }
+
+/* ---- entrance animations */
+@keyframes sv-fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes sv-scale-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes sv-spin { to { transform: rotate(360deg); } }
+@keyframes sv-pop { 0% { transform: scale(.6); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes sv-glow-approved { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .45); } 100% { box-shadow: 0 0 0 14px rgba(74, 222, 128, 0); } }
+@keyframes sv-glow-review   { 0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, .45); } 100% { box-shadow: 0 0 0 14px rgba(251, 191, 36, 0); } }
+@keyframes sv-glow-rejected { 0% { box-shadow: 0 0 0 0 rgba(248, 113, 113, .45); } 100% { box-shadow: 0 0 0 14px rgba(248, 113, 113, 0); } }
+@keyframes sv-glow-pending  { 0% { box-shadow: 0 0 0 0 rgba(96, 165, 250, .45); } 100% { box-shadow: 0 0 0 14px rgba(96, 165, 250, 0); } }
+.sv-header { animation: sv-fade-up .35s ease-out both; }
+.sv-steps .sv-step { animation: sv-fade-up .35s ease-out both; }
+.sv-steps .sv-step:nth-child(2) { animation-delay: .05s; }
+.sv-steps .sv-step:nth-child(3) { animation-delay: .10s; }
+.sv-steps .sv-step:nth-child(4) { animation-delay: .15s; }
+[data-testid="stForm"] { animation: sv-fade-up .4s ease-out .1s both; }
+[data-testid="stMetric"] { animation: sv-fade-up .35s ease-out both; }
+.sv-result { animation: sv-scale-in .3s ease-out both; }
+.sv-result.sv-approved { animation: sv-scale-in .3s ease-out both, sv-glow-approved 1s ease-out .3s 1; }
+.sv-result.sv-review   { animation: sv-scale-in .3s ease-out both, sv-glow-review 1s ease-out .3s 1; }
+.sv-result.sv-rejected { animation: sv-scale-in .3s ease-out both, sv-glow-rejected 1s ease-out .3s 1; }
+.sv-result.sv-pending  { animation: sv-scale-in .3s ease-out both, sv-glow-pending 1s ease-out .3s 1; }
+
+/* Visitors who ask their device for less motion get none. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; animation-delay: 0s !important; }
+  .sv-prog-row.active .sv-prog-dot { border-top-color: #60A5FA; }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -198,6 +262,31 @@ def decision_card(status, record_id):
   <div><div class="sv-result-label">Decision</div><div class="sv-result-value">{status}</div></div>
   <div class="sv-result-note">{notes.get(status, "")}<br><span class="sv-mono">Record #{int(record_id)}</span></div>
 </div>""", unsafe_allow_html=True)
+
+
+_PROGRESS_STEPS = [
+    ("read", "Reading documents", "Text extraction and OCR"),
+    ("verify", "Checking rules and registries", "GSTIN, PAN, bank details and blacklist"),
+    ("ai", "AI audit", "Cross-document risk review"),
+    ("save", "Saving record", "Evidence stored with SHA-256 fingerprints"),
+]
+
+
+def render_progress(box, current):
+    """Draw the live progress list into an st.empty() box. `current` is a stage key or "done".
+
+    Only fixed labels go into the HTML, never user input.
+    """
+    keys = [k for k, _, _ in _PROGRESS_STEPS]
+    pos = len(keys) if current == "done" else keys.index(current)
+    rows = []
+    for i, (_, title, note) in enumerate(_PROGRESS_STEPS):
+        state = "done" if i < pos else "active" if i == pos else "todo"
+        rows.append(f'<div class="sv-prog-row {state}"><span class="sv-prog-dot"></span>'
+                    f'<div><div class="sv-prog-title">{title}</div><div class="sv-prog-note">{note}</div></div></div>')
+    head = "Verification complete" if current == "done" else "Verifying submission"
+    box.markdown(f'<div class="sv-prog"><div class="sv-prog-head">{head}</div>{"".join(rows)}</div>',
+                 unsafe_allow_html=True)
 
 
 _STATUS_COLOURS = {"Pass": "#4ADE80", "Fail": "#F87171", "Warning": "#FBBF24", "Skipped": "#94A3B8"}
@@ -296,10 +385,12 @@ with tab_reg:
         elif not all([business_doc, tax_doc, bank_doc]):
             st.warning("Please upload all three required documents.")
         else:
-            with st.spinner("Reading documents, running OCR, checking registries and AI audit..."):
-                result = process_submission(
-                    company_name, tax_id, company_address, bank_name, entity_type,
-                    account_number, ifsc, business_doc, tax_doc, bank_doc, api_key=api_key_input)
+            progress_box = st.empty()
+            render_progress(progress_box, "read")
+            result = process_submission(
+                company_name, tax_id, company_address, bank_name, entity_type,
+                account_number, ifsc, business_doc, tax_doc, bank_doc, api_key=api_key_input,
+                progress=lambda stage: render_progress(progress_box, stage))
             saved_id, status = result["record_id"], result["status"]
             report, issues = result["report"], result["issues"]
             ai_report, docs = result["ai_report"], result["docs"]
