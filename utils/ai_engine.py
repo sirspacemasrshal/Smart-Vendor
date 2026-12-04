@@ -120,7 +120,6 @@ def analyze_documents_with_ai(
 
     config = types.GenerateContentConfig(
         system_instruction=SYSTEM_PROMPT,
-        temperature=0.2,
         response_mime_type="application/json",
         response_schema=AIAudit,
     )
