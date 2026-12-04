@@ -50,24 +50,40 @@ def secret(name, default=""):
 # ---------------------------------------------------------------- DESIGN --
 st.markdown("""
 <style>
-.stApp { background-color: #F1F7FC; }
+/* Dark, high-contrast palette. Every background below sets its own text
+   colour too, so nothing depends on the visitor's light/dark preference.
+   All text/background pairs meet WCAG AA (most AAA). */
+.stApp { background-color: #0B1220; color: #F1F5F9; }
 .block-container { padding-top: 2rem; padding-bottom: 3rem; max-width: 1150px; }
 #MainMenu, footer { visibility: hidden; }
-.hero { background: linear-gradient(120deg, #DCEEFF, #FFF4D6); padding: 35px;
-        border-radius: 18px; border: 1px solid #D7E6F4; margin-bottom: 25px; }
-.hero h1 { color: #193B59; font-size: 38px; margin-bottom: 8px; }
-.hero p { color: #52677A; font-size: 16px; }
-[data-testid="stForm"] { background: white; padding: 28px; border-radius: 16px;
-                         border: 1px solid #DCE8F2; }
-h2, h3 { color: #234B6B !important; }
-.stTextInput input, .stTextArea textarea { background-color: #F8FBFE !important;
-    border: 1px solid #C9DDED !important; border-radius: 9px !important; }
-[data-testid="stFileUploader"] { background-color: #FFF9E9; border: 1px dashed #E8D69C;
-                                 border-radius: 12px; padding: 10px; }
-.stFormSubmitButton button { background-color: #286B9C; color: white; border-radius: 10px;
-    border: none; padding: 12px 25px; font-weight: bold; width: 100%; }
-.stFormSubmitButton button:hover { background-color: #194D73; color: white; }
+.hero { background: linear-gradient(120deg, #172554, #1E293B); padding: 35px;
+        border-radius: 18px; border: 1px solid #334155; margin-bottom: 25px; }
+.hero h1 { color: #F8FAFC; font-size: 38px; margin-bottom: 8px; }
+.hero p { color: #CBD5E1; font-size: 16px; }
+[data-testid="stForm"] { background: #111A2E; color: #F1F5F9; padding: 28px;
+                         border-radius: 16px; border: 1px solid #334155; }
+h1, h2, h3, h4 { color: #E2E8F0 !important; }
+label, .stMarkdown, .stMarkdown p, [data-testid="stWidgetLabel"] p { color: #F1F5F9 !important; }
+.stTextInput input, .stTextArea textarea, .stNumberInput input {
+    background-color: #0F172A !important; color: #F1F5F9 !important;
+    border: 1px solid #475569 !important; border-radius: 9px !important; }
+.stTextInput input::placeholder, .stTextArea textarea::placeholder { color: #94A3B8 !important; }
+.stTextInput input:focus, .stTextArea textarea:focus { border-color: #60A5FA !important; }
+[data-baseweb="select"] > div { background-color: #0F172A !important; color: #F1F5F9 !important;
+    border: 1px solid #475569 !important; }
+[data-testid="stFileUploader"] { background-color: #1A2338; color: #F1F5F9;
+    border: 1px dashed #64748B; border-radius: 12px; padding: 10px; }
+[data-testid="stFileUploaderDropzone"] { background-color: #0F172A; color: #F1F5F9; }
+[data-testid="stFileUploaderDropzone"] small, [data-testid="stCaptionContainer"] { color: #CBD5E1 !important; }
+.stFormSubmitButton button, .stButton button { background-color: #60A5FA; color: #0B1220;
+    border-radius: 10px; border: none; padding: 12px 25px; font-weight: bold; }
+.stFormSubmitButton button, [data-testid="stFormSubmitButton"] button { width: 100%; }
+.stFormSubmitButton button:hover, .stButton button:hover { background-color: #93C5FD; color: #0B1220; }
+.stFormSubmitButton button p, .stButton button p { color: #0B1220 !important; }
+[data-testid="stSidebar"] { background-color: #111A2E; border-right: 1px solid #334155; }
+[data-testid="stSidebar"] * { color: #F1F5F9; }
 .stAlert { border-radius: 10px; }
+.stAlert p { color: #F1F5F9 !important; }
 </style>
 """, unsafe_allow_html=True)
 
