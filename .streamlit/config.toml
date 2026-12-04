@@ -1,5 +1,9 @@
 [server]
 maxUploadSize = 10
+# Don't hot-reload modules when new code is pulled from GitHub. Reloading
+# while a page is mid-import causes "KeyError: 'utils.<module>'". After a
+# push, use "Reboot app" on Streamlit Cloud to load the new code.
+fileWatcherType = "none"
 
 [browser]
 gatherUsageStats = false
