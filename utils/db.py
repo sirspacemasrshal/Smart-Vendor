@@ -37,7 +37,15 @@ def _now():
 def get_conn():
     conn = sqlite3.connect(DB_PATH, timeout=15)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL")  # better concurrent reads
+    # WAL = better concurrent reads. The mode is stored in the file, so it only
+    # has to be switched once; a switch that loses a race to another session
+    # fails at once with "locked" (no busy wait), and that is safe to skip.
+    if conn.execute("PRAGMA journal_mode").fetchone()[0].lower() != "wal":
+        try:
+            conn.execute("PRAGMA journal_mode=WAL")
+        except sqlite3.OperationalError as exc:
+            if "locked" not in str(exc).lower():
+                raise
     try:
         yield conn
         conn.commit()
@@ -45,8 +53,20 @@ def get_conn():
         conn.close()
 
 
+def _add_column(conn, col, ctype):
+    try:
+        conn.execute(f"ALTER TABLE vendors ADD COLUMN {col} {ctype}")
+    except sqlite3.OperationalError as exc:
+        # Another session added it first: that is the state we wanted.
+        if "duplicate column" not in str(exc).lower():
+            raise
+
+
 def init_db():
     with get_conn() as conn:
+        # Several Streamlit sessions start at once after a deploy. Take the
+        # write lock up front so only one of them runs the migration at a time.
+        conn.execute("BEGIN IMMEDIATE")
         conn.execute("""
             CREATE TABLE IF NOT EXISTS vendors (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -63,7 +83,7 @@ def init_db():
         existing = {row["name"] for row in conn.execute("PRAGMA table_info(vendors)")}
         for col, ctype in _NEW_VENDOR_COLUMNS.items():
             if col not in existing:
-                conn.execute(f"ALTER TABLE vendors ADD COLUMN {col} {ctype}")
+                _add_column(conn, col, ctype)
         conn.execute("""
             CREATE TABLE IF NOT EXISTS audit_logs (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -369,3 +369,24 @@ def test_unknown_officer_action_is_value_error():
 def test_ai_reply_json_extraction(raw):
     from utils.ai_engine import _strip_fences
     assert _strip_fences(raw) == '{"a":1}'
+
+
+def test_concurrent_init_db_on_fresh_database(tmp_path, monkeypatch):
+    """Streamlit Cloud starts several sessions at once after a deploy."""
+    import threading
+    import utils.db as db
+    for trial in range(10):
+        monkeypatch.setattr(db, "DB_PATH", str(tmp_path / f"race{trial}.db"))
+        errors = []
+
+        def go():
+            try:
+                db.init_db()
+            except Exception as exc:  # noqa: BLE001
+                errors.append(repr(exc))
+        threads = [threading.Thread(target=go) for _ in range(8)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        assert not errors, errors

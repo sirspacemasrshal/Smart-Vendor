@@ -23,9 +23,17 @@ from utils.gov_verify import provider_mode  # noqa: E402
 from utils.pipeline import process_submission  # noqa: E402
 from utils.validators import ENTITY_PAN_RULES, normalize_gstin  # noqa: E402
 
-init_db()
-
 st.set_page_config(page_title="SmartVendor", page_icon="🏢", layout="wide")
+
+
+@st.cache_resource
+def _init_db_once():
+    """Create/migrate the database once per server process, not on every rerun."""
+    init_db()
+    return True
+
+
+_init_db_once()
 
 
 def secret(name, default=""):
