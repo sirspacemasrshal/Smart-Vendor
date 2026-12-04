@@ -13,7 +13,7 @@ from datetime import date
 from utils import gov_verify as gov
 from utils import validators as v
 
-ICONS = {"pass": "✅ Pass", "fail": "❌ Fail", "warn": "⚠️ Warning", "skipped": "⏭️ Skipped"}
+ICONS = {"pass": "Pass", "fail": "Fail", "warn": "Warning", "skipped": "Skipped"}
 SEVERITY = {"Approved": 0, "Review": 1, "Pending": 2, "Rejected": 3}
 BANK_PROOF_MAX_AGE_DAYS = 90
 

@@ -16,3 +16,8 @@ primaryColor = "#60A5FA"
 backgroundColor = "#0B1220"
 secondaryBackgroundColor = "#111A2E"
 textColor = "#F1F5F9"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseRadius = "0.5rem"
+borderColor = "#334155"
+baseFontSize = 15

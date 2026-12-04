@@ -390,3 +390,22 @@ def test_concurrent_init_db_on_fresh_database(tmp_path, monkeypatch):
         for t in threads:
             t.join()
         assert not errors, errors
+
+
+def test_app_starts_and_renders(tmp_path, monkeypatch):
+    """Load app.py like Streamlit does, so syntax or layout errors fail the suite.
+
+    Runs from tmp_path so the project's .streamlit/secrets.toml (which points at
+    the real database) is not loaded; the fixture already points DB_PATH at a
+    temporary file.
+    """
+    from streamlit.testing.v1 import AppTest
+    app = Path(__file__).resolve().parent.parent / "app.py"
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("SMARTVENDOR_DB", str(tmp_path / "app.db"))
+    monkeypatch.setenv("EVIDENCE_DIR", str(tmp_path / "ev"))
+    at = AppTest.from_file(str(app), default_timeout=60).run()
+    assert not at.exception, [e.value for e in at.exception]
+    labels = [t.label for t in at.tabs]
+    assert labels == ["Vendor registration", "Compliance dashboard", "Blacklist"]
+    assert any("Vendor registration" in m.value for m in at.markdown)
