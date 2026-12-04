@@ -23,7 +23,8 @@ from utils.gov_verify import provider_mode  # noqa: E402
 from utils.pipeline import process_submission  # noqa: E402
 from utils.validators import ENTITY_PAN_RULES, normalize_gstin  # noqa: E402
 
-st.set_page_config(page_title="SmartVendor", page_icon=":material/verified_user:", layout="wide")
+st.set_page_config(page_title="SmartVendor", page_icon=":material/verified_user:", layout="wide",
+                   initial_sidebar_state="collapsed")
 
 
 @st.cache_resource
@@ -206,22 +207,22 @@ label, .stMarkdown, .stMarkdown p, [data-testid="stWidgetLabel"] p { color: #F1F
 server_key = secret("GEMINI_API_KEY")
 allow_ui_key = os.getenv("ALLOW_UI_API_KEY", "true").lower() == "true"
 
-with st.sidebar:
-    st.header("Configuration")
-    if server_key:
-        st.success("Gemini API key loaded from server configuration.")
-        api_key_input = server_key
-    elif allow_ui_key:
+# No sidebar for visitors: registry mode, AI and encryption status are shown as
+# pills in the header. The sidebar only appears in local dev mode (no server key
+# and ALLOW_UI_API_KEY=true), to hold the box for pasting a Gemini key, and it
+# starts collapsed.
+if server_key:
+    api_key_input = server_key
+elif allow_ui_key:
+    with st.sidebar:
+        st.header("Developer settings")
         api_key_input = st.text_input(
             "Gemini API Key (dev mode)", type="password",
             help="For local testing only. In production set GEMINI_API_KEY in .env and "
                  "ALLOW_UI_API_KEY=false.")
         st.caption("Leave blank to run rule-based checks only.")
-    else:
-        api_key_input = ""
-        st.info("AI analysis disabled: no server-side GEMINI_API_KEY.")
-    st.caption(f"Registry verification mode: **{provider_mode()}**")
-    st.caption(f"Encryption at rest: **{'on' if storage.encryption_enabled() else 'off'}**")
+else:
+    api_key_input = ""
 
 # ---------------------------------------------------------------- HEADER --
 _ai_on = bool(api_key_input)
